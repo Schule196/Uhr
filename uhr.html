@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Arbeitszyklus Uhr</title>
+  <style>
+    body {
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 15%;
+      transition: background 0.5s;
+    }
+    #phase {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    #clock {
+      font-size: 100px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div id="phase">Start...</div>
+<div id="clock">00:00</div>
+
+<script>
+  let startTime = Date.now();
+
+  function updateClock() {
+    let elapsed = Math.floor((Date.now() - startTime) / 1000);
+    elapsed = elapsed % 3600;
+
+    let minutes = Math.floor(elapsed / 60);
+    let seconds = elapsed % 60;
+
+    let phaseText = "";
+    let bgColor = "";
+
+    if (elapsed < 300) {
+      phaseText = "Orga (5 min)";
+      bgColor = "#1E3A8A"; // blau
+    } else if (elapsed < 900) {
+      phaseText = "Stille Arbeitsphase (10 min)";
+      bgColor = "#5B4B8A"; // ruhiges Lila
+    } else if (elapsed < 3300) {
+      phaseText = "Arbeitsphase (40 min)";
+      bgColor = "#065F46"; // grün
+    } else {
+      phaseText = "Dokumentation (5 min)";
+      bgColor = "#C2410C"; // orange
+    }
+
+    document.body.style.background = bgColor;
+
+    document.getElementById("phase").textContent = phaseText;
+
+    document.getElementById("clock").textContent =
+      String(minutes).padStart(2, '0') + ":" +
+      String(seconds).padStart(2, '0');
+  }
+
+  setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
